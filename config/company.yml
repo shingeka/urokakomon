@@ -1,0 +1,102 @@
+# ============================================================
+#  会社設定ファイル（このファイル 1 枚が「経営判断」の全て）
+#  ここを書き換えるだけで、出す本・文体・投稿頻度・価格が変わる
+# ============================================================
+
+company:
+  name: "うろかこもん出版"          # 出版者名（KDPの「出版社」欄）
+  pen_name: "うろかこもん"           # 著者名（ペンネーム。本名バレを避ける）
+  contact_email: ""                  # 読者からの問い合わせ先（任意・巻末に載せる）
+  timezone: "Asia/Tokyo"
+
+# ------------------------------------------------------------
+# 1. 仕入れ：過去に自分が書いたブログ（＝在庫）
+#    feed が分かっていれば feed を、分からなければ url だけでOK
+#    （RSS / sitemap.xml を自動探索します）
+# ------------------------------------------------------------
+sources:
+  - name: "メインブログ"
+    url: ""                          # 例: https://example.com/  ← ここを埋める
+    feed: ""                         # 例: https://example.com/feed  （空なら自動探索）
+    enabled: true
+  # 複数ブログがあるならこの下に増やす
+  # - name: "サブブログ"
+  #   url: ""
+  #   feed: ""
+  #   enabled: true
+
+ingest:
+  max_articles: 500                  # 1回の取り込み上限
+  min_chars: 800                     # これ未満の記事は書籍素材にしない
+  request_interval_sec: 1.5          # 相手サーバへの負荷を避ける（礼儀＝robots遵守）
+  user_agent: "urokakomon-bot/0.1 (+own-content-archiver)"
+
+# ------------------------------------------------------------
+# 2. 商品設計：どんな本を、どのペースで出すか
+# ------------------------------------------------------------
+book:
+  language: "ja"
+  vertical_writing: false            # true で縦書き（小説・エッセイ向け）
+  target_chars: 30000                # 1冊の目安文字数（3〜4万字＝KDPの売れ筋レンジ）
+  chapters_min: 5
+  chapters_max: 9
+  articles_per_chapter: 3            # 1章あたりに束ねるブログ記事数の目安
+  series_name: ""                    # シリーズ名（あれば KDP のシリーズ欄に使う）
+  tone: "です・ます調"                # または "だ・である調"
+  reader: "副業・独学で成果を出したい30〜40代"   # 想定読者（刺さる本にする要）
+  include_cta: true                  # 巻末に「次の本」「Xフォロー」導線を入れる
+
+pricing:
+  currency: "JPY"
+  price: 500                         # ¥250〜¥1,250 の範囲なら印税70%
+  royalty_rate: 0.70
+  kdp_select: true                   # KDPセレクト登録（KENP・無料キャンペーンが使える）
+  free_campaign_days: 5              # 出版直後の無料キャンペーン日数（0で無効）
+
+kdp:
+  categories:                        # 2つまで（KDPの管理画面の表記に合わせる）
+    - "ビジネス・経済 > 個人の成功"
+    - "コンピュータ・IT > インターネット・Web開発"
+  keywords_count: 7                  # KDPのキーワード枠は7つ
+  ai_disclosure: "ai_assisted"       # none / ai_assisted / ai_generated（KDP申告に使う。正直に）
+
+# ------------------------------------------------------------
+# 3. 集客：X（旧Twitter）と YouTube ショート
+# ------------------------------------------------------------
+marketing:
+  x:
+    enabled: true
+    handle: ""                       # 例: "@your_handle"
+    posts_per_day: 3
+    post_hours_jst: [7, 12, 21]      # 日本人が最も見る時間帯
+    thread_per_book: true            # 新刊時は解説スレッドを1本流す
+    max_chars: 140                   # 日本語は140字（全角）で1ツイート
+  youtube:
+    enabled: true
+    channel_name: ""
+    shorts_per_week: 4
+    upload_hours_jst: [19]
+    privacy: "public"                # public / unlisted / private
+    duration_sec: 45                 # ショートは60秒未満
+    resolution: "1080x1920"
+  utm:
+    enabled: true                    # 流入元を計測（どの投稿が売れたか分かる）
+    base: "amazon"                   # Amazonリンクにアフィリエイトタグ等を付ける場合の識別子
+
+# ------------------------------------------------------------
+# 4. 自動化の安全装置
+# ------------------------------------------------------------
+automation:
+  dry_run: true                      # true の間は「投稿しない・生成だけする」
+  human_review_required: true        # 出版・投稿前に人間の承認を必須にする
+  max_books_per_month: 2             # 粗製濫造を防ぐ（KDPのアカウント健全性のため）
+  max_api_cost_usd_per_day: 5.0      # LLM費用の上限（超えたら停止）
+
+llm:
+  model: "claude-opus-5"
+  effort: "high"                     # low / medium / high / xhigh / max
+  max_tokens: 32000
+
+paths:
+  data_dir: "data"                   # 取り込んだ記事・DB
+  out_dir: "out"                     # 原稿・EPUB・表紙・投稿素材

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# 機密情報（絶対にコミットしない）
+.env
+*.pem
+token.json
+credentials.json
+
+# 生成物・実データ
+data/
+out/
+build/
+dist/
+*.sqlite3
+*.db

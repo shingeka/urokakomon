@@ -1,0 +1,75 @@
+name: 日次オペレーション
+
+# 毎日 JST 6:00（UTC 21:00）に走る。手動実行も可。
+on:
+  schedule:
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "投稿まで実行する（false なら生成のみ）"
+        type: boolean
+        default: false
+
+concurrency:
+  group: uroka-daily
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 動画・画像ツールを入れる
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-cjk librsvg2-bin
+
+      - name: 依存をインストール
+        run: pip install -e ".[cover]"
+
+      # 会社の記憶（記事在庫・書籍・投稿キュー）を実行間で引き継ぐ。
+      # 注意: cache は 7 日で消える。長期運用は VPS + cron か、
+      #       data/ をプライベートリポジトリにコミットする運用に切り替えること（docs/02 参照）。
+      - name: 台帳を復元
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: uroka-data-${{ github.run_id }}
+          restore-keys: uroka-data-
+
+      - name: 日次実行
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          if [ "${{ inputs.publish }}" = "true" ]; then
+            uroka -v daily --yes
+          else
+            uroka -v daily
+          fi
+
+      - name: 台帳を保存
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: uroka-data-${{ github.run_id }}
+
+      - name: 成果物（原稿・EPUB・登録シート・販促素材）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uroka-out-${{ github.run_id }}
+          path: out
+          retention-days: 30
