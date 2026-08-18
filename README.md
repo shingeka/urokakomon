@@ -16,8 +16,8 @@ python3 tools/research.py render   # docs/STATUS.md を再生成
 python3 tools/research.py check    # 台帳の書式チェック
 ```
 
-自動更新は 2 段構え。GitHub Actions が毎週 STATUS.md の期限・停滞判定を作り直し、
-Claude の週次ルーティンが新着メールから台帳（portfolio.yml）自体を更新する。詳細は
-[docs/AUTOMATION.md](docs/AUTOMATION.md)。
+自動更新は 2 段構え。GitHub Actions と Claude の週次ルーティン（毎週月曜 8:00 JST）が
+期限・停滞判定を作り直して報告する。新着メールを読み込んで台帳（portfolio.yml）自体を更新するときは、
+Gmail が使えるセッションで `/research-sync` を実行する。詳細は [docs/AUTOMATION.md](docs/AUTOMATION.md)。
 
 > 注意: 患者個人を特定できる情報はこのリポジトリに置かない。症例は件数・匿名化した記述で扱う。

@@ -34,9 +34,14 @@ python3 tools/research.py status --json   # 他ツール連携用
 
 ## 3. Claude の週次ルーティン（台帳そのものの更新）
 
-毎週月曜 8:00 JST に新しい Claude セッションが起動し、次の手順を実行する。
-同じ指示は `.claude/commands/research-sync.md` にも置いてあり、セッション中に `/research-sync` と打てば
-いつでも手動で同じ同期ができる。
+毎週月曜 8:00 JST に新しい Claude セッション（Routine: 「研究ポートフォリオ 週次同期」、
+trigger id `trig_01KtCMHBjkrZi8TTntjZpXjS`）が起動し、次の手順を実行する。結果は push 通知とメールで届く。
+
+**制限**: 自動起動したセッションには Gmail などのコネクタが引き継がれない（この環境では Routine に
+コネクタを付与できない）。そのため週次の自動実行では **期限・停滞の再判定と報告まで**が行われ、
+メールを読んでの台帳更新はスキップされ、その旨が報告に明記される。
+メール連携込みの同期をしたいときは、Gmail が使える通常の Claude セッションで `/research-sync` と打つ
+（指示の実体は `.claude/commands/research-sync.md`）。所要 1〜2 分。
 
 1. このリポジトリの `claude/research-summary-automation-nt7rth` ブランチを取得する。
 2. `research/portfolio.yml` を読み、各案件の `watch.gmail` のキーワードで
