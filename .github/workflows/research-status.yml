@@ -1,0 +1,41 @@
+name: research-status
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "research/portfolio.yml"
+      - "tools/research.py"
+      - ".github/workflows/research-status.yml"
+  schedule:
+    # 毎週月曜 8:00 JST（= 日曜 23:00 UTC）に期限・停滞判定を作り直す
+    - cron: "0 23 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pyyaml
+      - name: 台帳の書式チェック
+        run: python3 tools/research.py check
+      - name: STATUS.md を再生成
+        run: python3 tools/research.py render
+      - name: 変更があればコミット
+        run: |
+          if [ -n "$(git status --porcelain docs/STATUS.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/STATUS.md
+            git commit -m "chore: refresh research status dashboard"
+            git push
+          else
+            echo "変更なし"
+          fi

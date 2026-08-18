@@ -1,0 +1,265 @@
+# 研究ポートフォリオ台帳（Single Source of Truth）
+# - このファイルだけを手で編集する。docs/STATUS.md は tools/research.py が自動生成する。
+# - 日付はすべて JST（Asia/Tokyo）。形式は YYYY-MM-DD。
+# - status: action_required / revision / under_review / in_preparation / irb / submitted_abstract
+#           / rejected / accepted / published / dormant
+# - watch.gmail: 週次の自動同期でメールを探すときの検索キーワード
+
+meta:
+  owner: 中村 雄一 (Yuichi Nakamura)
+  affiliation: 順天堂大学医学部 心臓血管外科
+  emails:
+    - y.nakamura.ka@juntendo.ac.jp
+    - smoothsmoothjp@gmail.com
+  timezone: Asia/Tokyo
+  updated: 2026-08-18
+  # stale_days を超えて動きがない「進行中」案件は自動で「要フォロー」に挙げる
+  stale_days: 21
+
+projects:
+  - id: surplus-jacc-ci
+    title: Sutureless Surgical Valve-in-Frame After SURPLUS for Failed Transcatheter Aortic Valve Replacement
+    title_ja: TAVR後機能不全に対する SURPLUS 後の sutureless valve-in-frame（症例報告）
+    kind: case_report
+    role: first_author
+    status: revision
+    priority: high
+    venue:
+      journal: "JACC: Cardiovascular Interventions (Images in Intervention)"
+      ms_id: JINT071426-2328
+      portal: https://jaccint.msubmit.net
+    collaborators: [田端 実（研究責任者・教授）, 遠藤, 對馬, 板谷]
+    timeline:
+      - date: 2026-06-29
+        event: "JTCVS 投稿案から JACC: CI へ方針変更、図表を再作成"
+      - date: 2026-07-12
+        event: 田端先生修正版（本文・Cover letter）を反映
+      - date: 2026-07-15
+        event: 症例報告等倫理事項確認書を順天堂倫理委員会より取得
+      - date: 2026-07-30
+        event: 初回投稿・電子 Disclosure form 提出完了
+      - date: 2026-07-31
+        event: Decision letter（major revision）受領。査読の要点＝①SAPIEN の交連整列（冠動脈アラインメント）を図で示す ②leaflet modification を選ばなかった理由 ③弁尖形態・冠動脈高の詳細
+      - date: 2026-08-07
+        event: 初回手術の術前 CT を再検証（三尖弁・冠動脈アラインメント 168度）。術中写真と CT 所見の整合を確認
+      - date: 2026-08-09
+        event: 回答案・改訂原稿一式（Figure 1 に交連アラインメントの新パネル F 追加）を作成し、田端先生へ確認依頼
+    next_action:
+      what: "田端先生の最終確認を得て再投稿する。※ 再投稿が完了済みかを投稿サイトで要確認（8/9 以降、投稿システムからの受領メールが未着）"
+      owner: me
+      due: 2026-08-22
+    watch:
+      gmail: ["JINT071426-2328", "jaccint", "JACC: Cardiovascular Interventions"]
+    files:
+      - JACCCI_SURPLUS_Final3_revision_clean2.docx
+      - Response_to_Reviewers_JACC_CI.docx
+      - Cover_Letter_JACC_CI_Revised.docx
+      - Figure1-4.tif（Figure3 は中村修正後版あり）
+
+  - id: cptj-6mwd
+    title: Preoperative 6-Minute Walk Distance Predicts Delayed Mobilization After Cardiac Surgery
+    title_ja: 心臓手術後の離床遅延を術前6分間歩行距離で予測できるか
+    kind: original_article
+    role: first_author
+    status: action_required
+    priority: high
+    venue:
+      journal: Cardiopulmonary Physical Therapy Journal (CPTJ)
+      portal: https://www.editorialmanager.com/cptj/
+      account: "Editorial Manager username: YNakamura-837"
+    collaborators: []
+    timeline:
+      - date: 2025-02-21
+        event: 原資料「心臓血管外科の術後廃用に関与する因子に関する検討」（解析スライド）
+      - date: 2026-08-13
+        event: CPTJ へ初回投稿。PDF ビルド完了通知（要承認）
+      - date: 2026-08-13
+        event: 編集長 Gurovich 先生へ、査読前のファイル差し替えを依頼するメールを送付
+      - date: 2026-08-15
+        event: 編集事務局より「Instructions for Authors に沿って書式を修正し再投稿せよ」との差し戻し
+    next_action:
+      what: Instructions for Authors に沿って書式を修正 → Editorial Manager で edit → PDF 再ビルド → Approve。投稿は差し戻し状態のままなので査読は開始していない
+      owner: me
+      due: 2026-08-21
+    watch:
+      gmail: ["CPTJ", "Cardiopulmonary Physical Therapy", "6-Minute Walk"]
+    files:
+      - 論文用「心臓血管外科の術後廃用に関与する因子に関する検討」20250221.pptx
+
+  - id: gtcs-cabg-regional
+    title: "Regional variation in the provision of coronary artery bypass grafting and its associated factors across the 47 prefectures of Japan"
+    title_ja: 47都道府県における CABG 提供体制の地域差とその関連因子
+    kind: original_article
+    role: first_author
+    status: under_review
+    priority: medium
+    venue:
+      journal: General Thoracic and Cardiovascular Surgery (GTCS)
+      ms_id: GTCS-D-26-00450
+      portal: https://www.editorialmanager.com/gtcs/
+    collaborators: []
+    timeline:
+      - date: 2026-07-31
+        event: 投稿手続きが未完了で一度中断（GTCS Incomplete Submission 通知）
+      - date: 2026-08-03
+        event: 投稿完了（Submission Confirmation 受領）
+    next_action:
+      what: 査読結果を待つ。9月中旬までに音沙汰がなければ編集部へ進捗照会
+      owner: journal
+      due: 2026-09-15
+    watch:
+      gmail: ["GTCS-D-26-00450", "General Thoracic and Cardiovascular Surgery"]
+
+  - id: alto-stentgraft-case
+    title: Combined Early Polymer Injection and Vent Techniques Utilizing the Alto Stent Graft
+    title_ja: Alto ステントグラフトにおける early polymer injection と vent 法の併用（症例報告）
+    kind: case_report
+    role: co_author
+    status: under_review
+    priority: medium
+    venue:
+      journal: Journal of Vascular Surgery Cases, Innovations and Techniques (JVS-CIT)
+      ms_id: JVSCIT-D-26-00506
+      portal: https://www.editorialmanager.com/jvscit/
+    collaborators: [横山 泰孝（責任著者）]
+    timeline:
+      - date: 2026-07-29
+        event: EJVES Vascular Forum（EJVSVF-D-26-00117）で不採択。査読の要点＝結論が強すぎる／標準治療（FEVAR 等）との比較不足／単一症例・観察期間の限界
+      - date: 2026-07-30
+        event: 次の投稿先を JEVT と CVIR Endovascular で比較検討（CVIR は APC 2,590 USD）
+      - date: 2026-08-03
+        event: 横山先生が JVS-CIT へ投稿完了、共著承諾を提出
+      - date: 2026-08-06
+        event: 予備として JEVT 体裁の完成原稿を作成し横山先生へ送付
+    next_action:
+      what: JVS-CIT の査読結果を待つ。不採択時は準備済みの JEVT 版で即再投稿
+      owner: journal
+      due: 2026-09-30
+    watch:
+      gmail: ["JVSCIT-D-26-00506", "Alto Stent Graft", "JEVT"]
+
+  - id: rubella-outreach
+    title: "Delivered but not used: lessons from Japan's rubella catch-up programme for the design of vaccination outreach materials"
+    title_ja: 届いたのに使われない：風疹追加的対策から学ぶ接種勧奨資材の設計
+    kind: original_article
+    role: first_author
+    status: rejected
+    priority: medium
+    venue:
+      journal: 投稿先を再選定中
+    collaborators: []
+    timeline:
+      - date: 2026-08-13
+        event: WPSAR（WHO 西太平洋サーベイランス）へ投稿 → 同日 editorial decline（優先度基準に合致せず）
+      - date: 2026-08-16
+        event: Bulletin of the WHO へ投稿（BLT/2026/297244）
+      - date: 2026-08-17
+        event: Bulletin of the WHO で desk reject（初期審査で不採択）
+    next_action:
+      what: 3誌目の投稿先を決める。公衆衛生・ワクチン系（例：Vaccine, Human Vaccines & Immunotherapeutics, BMC Public Health, Japanese Journal of Infectious Diseases）を候補に、査読なしの desk reject が続いた理由（新規性の打ち出し・対象読者）を Introduction で調整してから再投稿
+      owner: me
+      due: 2026-09-05
+    watch:
+      gmail: ["rubella", "BLT/2026/297244", "WPSAR"]
+
+  - id: jtcvs-tech-tr-vsp
+    title: Tethering tricuspid regurgitation after post-infarction VSP repair requiring tricuspid valve replacement
+    title_ja: 心筋梗塞後 VSP 修復後に牽引性 TR をきたし TVR を要した症例（Case Report + Video）
+    kind: case_report
+    role: first_author
+    status: in_preparation
+    priority: medium
+    venue:
+      journal: JTCVS Techniques（投稿前）
+    collaborators: [木下 武]
+    timeline:
+      - date: 2026-07-21
+        event: 投稿前ドラフト（三尖弁中隔尖の三次腱索が VSP パッチ縫合に巻き込まれ、中隔尖が牽引・可動制限）を木下先生へ送付
+      - date: 2026-07-21
+        event: 木下先生より「時間をください」との返信。以後、確認結果の連絡待ち
+    next_action:
+      what: 木下先生へ確認状況をリマインド（約1か月停滞）。あわせて症例報告等倫理事項確認申請の要否を確認
+      owner: me
+      due: 2026-08-25
+    watch:
+      gmail: ["JTCVS", "牽引性TR", "VSP"]
+
+  - id: mics-laac
+    title: Short- and mid-term outcomes of left atrial appendage closure via the transverse sinus approach in right mini-thoracotomy MICS
+    title_ja: 右小開胸MICSにおける経心膜横洞アプローチによる左心耳閉鎖術後の短期・中期アウトカム
+    kind: clinical_study
+    role: co_investigator
+    status: irb
+    priority: high
+    venue:
+      study_type: 多施設後ろ向き観察研究（虎の門病院・順天堂大学）
+      pi: 田端 実（研究代表者）
+    collaborators: [田端 実, 多々見 明（虎の門病院・実務担当）, 細羽（順天堂・分担者）]
+    timeline:
+      - date: 2026-03-18
+        event: 中間報告（虎の門 99例、脳梗塞4例、遺残 stump 長の CT 計測方法を検討）
+      - date: 2026-05-06
+        event: 胸部外科学会 抄録提出（カテゴリ H-34 心房細動手術）
+      - date: 2026-06-17
+        event: eGFR≥50 で造影 CT 撮像方針を決定。研究計画書を順天堂書式へ全面改訂
+      - date: 2026-07-13
+        event: 計画書 ver.4（術前採血項目を追記）
+      - date: 2026-08-18
+        event: 田端先生より計画書を受領。細羽先生を研究分担者に加えて順天堂へ申請するよう指示。細羽先生の内諾を取得
+    next_action:
+      what: 分担者全員の APRIN e-ラーニング修了証（有効期限内）と利益相反自己申告書を回収し、順天堂の医学系研究等倫理委員会へ申請。承認後に虎の門病院へ申請
+      owner: me
+      due: 2026-08-31
+    watch:
+      gmail: ["左心耳", "MICS-LAAc", "APRIN", "倫理委員会"]
+    notes: |
+      Primary outcome: 追跡期間中の脳梗塞・血栓塞栓症
+      Secondary outcome: 心臓CTによる遺残左心耳（stump 長・肉柱の有無、回旋枝とデバイスの距離）
+      順天堂側の依頼事項：脳梗塞例の心臓CT、術後抗凝固の継続/中止/再開情報、出血合併症データの提供
+    files:
+      - MICS-LAAc研究計画書_ver_4_順天堂書式.docx（2026-08-18 メール添付）
+
+  - id: hvdf2026-abstract
+    title: HVDF 2026 abstract (SURPLUS case)
+    title_ja: Heart Valve Disease Forum 2026（韓国・9月）演題
+    kind: conference_abstract
+    role: first_author
+    status: submitted_abstract
+    priority: medium
+    venue:
+      meeting: Heart Valve Disease Forum 2026（韓国）
+      receipt_no: 26-0016
+    collaborators: [田端 実]
+    timeline:
+      - date: 2026-07-23
+        event: 田端先生による抄録修正（キーワードは "SURPLUS" ではなく "sutureless valve" を使用）
+      - date: 2026-07-24
+        event: 演題登録完了（受付番号 26-0016）。Travel Grant も応募
+      - date: 2026-08-18
+        event: 事務局より「抄録・Travel Grant の結果発表時期に関する更新」の連絡
+    next_action:
+      what: "採否連絡を待つ。採択時は渡航手配・スライド作成、JACC: CI 掲載内容との重複表現に注意"
+      owner: organizer
+      due: 2026-09-01
+    watch:
+      gmail: ["HVDF", "valveforum", "Travel Grant"]
+
+  - id: basic-research-protocols
+    title: Basic research protocol library (MI rat model, histology, FACS, PCR)
+    title_ja: 基礎研究の実験手順書（MIラット作成、ハートシート、マッソン・トリクローム染色、FACS sorting c-kit、PCR）
+    kind: protocol_library
+    role: owner
+    status: dormant
+    priority: low
+    venue:
+      location: Notion「基礎研究実験手順書まとめ」
+      url: https://app.notion.com/p/6d15063bdfc04e0986ec0937b0fcc13e
+    timeline:
+      - date: 2024-09-03
+        event: 手順書一式（docx/doc）を Notion に集約。以後の更新なし
+    next_action:
+      what: 現在は臨床研究に注力しており休止中。再開する場合は手順書の版と試薬ロットを更新する
+      owner: me
+      due: null
+    watch:
+      gmail: []
